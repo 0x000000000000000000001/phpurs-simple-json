@@ -1,6 +1,6 @@
 <?php
 
-$_parseJSON = function($str) {
+$_parseJSON = function ($str) {
     return \json_decode($str);
 };
 
@@ -9,7 +9,7 @@ if (!isset($GLOBALS['__Purs_Undefined'])) {
 }
 $_undefined = $GLOBALS['__Purs_Undefined'];
 
-$_stripUndefined = function($val) use (&$_stripUndefined, $_undefined) {
+$_stripUndefined = function ($val) use (&$_stripUndefined, $_undefined) {
     if (is_array($val)) {
         if (array_is_list($val)) {
             $result = [];
@@ -30,12 +30,16 @@ $_stripUndefined = function($val) use (&$_stripUndefined, $_undefined) {
                     $hasElements = true;
                 }
             }
-            if (!$hasElements) return new \stdClass();
+            if (!$hasElements) {
+                return new \stdClass();
+            }
             return $result;
         }
     }
     if (is_object($val) && !($val instanceof \Closure)) {
-        if ($val === $_undefined) return $val;
+        if ($val === $_undefined) {
+            return $val;
+        }
         $result = clone $val;
         $hasElements = false;
         foreach ($val as $k => $v) {
@@ -51,7 +55,7 @@ $_stripUndefined = function($val) use (&$_stripUndefined, $_undefined) {
     return $val;
 };
 
-$_unsafeStringify = function($val) use ($_stripUndefined) {
+$_unsafeStringify = function ($val) use ($_stripUndefined) {
     return \json_encode($_stripUndefined($val));
 };
 
