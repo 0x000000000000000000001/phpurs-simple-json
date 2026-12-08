@@ -279,7 +279,7 @@ instance readVariantCons ::
         pure $ inj namep value
       else
         (fail <<< ForeignError $ "Did not match variant tag " <> name)
-    <|> readVariantImpl (Proxy :: Proxy tail) o
+      <|> readVariantImpl (Proxy :: Proxy tail) o
     where
       namep = Proxy :: Proxy name
       name = reflectSymbol namep
