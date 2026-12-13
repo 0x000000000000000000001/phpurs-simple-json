@@ -1,1 +1,99 @@
-spago.php.yaml
+package:
+  name: simple-json
+  dependencies:
+    - arrays
+    - exceptions
+    - foreign
+    - foreign-object
+    - nullable
+    - prelude
+    - record
+    - typelevel-prelude
+    - variant
+  test:
+    main: Test.Main
+    dependencies:
+      - assert
+      - console
+      - effect
+      - either
+      - foldable-traversable
+      - maybe
+      - minibench
+      - partial
+      - refs
+      - st
+      - tailrec
+workspace:
+  packageSet:
+    registry: 77.10.1
+  extraPackages:
+    arrays:
+      git: "https://github.com/0x000000000000000000001/phpurs-arrays.git"
+      ref: "master"
+    assert:
+      git: "https://github.com/0x000000000000000000001/phpurs-assert.git"
+      ref: "master"
+    console:
+      git: "https://github.com/0x000000000000000000001/phpurs-console.git"
+      ref: "master"
+    effect:
+      git: "https://github.com/0x000000000000000000001/phpurs-effect.git"
+      ref: "master"
+    enums:
+      git: "https://github.com/0x000000000000000000001/phpurs-enums.git"
+      ref: "master"
+    exceptions:
+      git: "https://github.com/0x000000000000000000001/phpurs-exceptions.git"
+      ref: "master"
+    foldable-traversable:
+      git: "https://github.com/0x000000000000000000001/phpurs-foldable-traversable.git"
+      ref: "master"
+    foreign:
+      git: "https://github.com/0x000000000000000000001/phpurs-foreign.git"
+      ref: "master"
+    foreign-object:
+      git: "https://github.com/0x000000000000000000001/phpurs-foreign-object.git"
+      ref: "master"
+    functions:
+      git: "https://github.com/0x000000000000000000001/phpurs-functions.git"
+      ref: "master"
+    integers:
+      git: "https://github.com/0x000000000000000000001/phpurs-integers.git"
+      ref: "master"
+    lazy:
+      git: "https://github.com/0x000000000000000000001/phpurs-lazy.git"
+      ref: "master"
+    nullable:
+      git: "https://github.com/0x000000000000000000001/phpurs-nullable.git"
+      ref: "main"
+    numbers:
+      git: "https://github.com/0x000000000000000000001/phpurs-numbers.git"
+      ref: "master"
+    partial:
+      git: "https://github.com/0x000000000000000000001/phpurs-partial.git"
+      ref: "master"
+    prelude:
+      git: "https://github.com/0x000000000000000000001/phpurs-prelude.git"
+      ref: "master"
+    record:
+      git: "https://github.com/0x000000000000000000001/phpurs-record.git"
+      ref: "master"
+    refs:
+      git: "https://github.com/0x000000000000000000001/phpurs-refs.git"
+      ref: "master"
+    st:
+      git: "https://github.com/0x000000000000000000001/phpurs-st.git"
+      ref: "master"
+    strings:
+      git: "https://github.com/0x000000000000000000001/phpurs-strings.git"
+      ref: "master"
+    unfoldable:
+      git: "https://github.com/0x000000000000000000001/phpurs-unfoldable.git"
+      ref: "master"
+    unsafe-coerce:
+      git: "https://github.com/0x000000000000000000001/phpurs-unsafe-coerce.git"
+      ref: "master"
+    variant:
+      git: "https://github.com/0x000000000000000000001/phpurs-variant.git"
+      ref: "master"
