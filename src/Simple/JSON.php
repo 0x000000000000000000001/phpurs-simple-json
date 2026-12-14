@@ -1,66 +1,73 @@
 <?php
+declare(strict_types=1);
 
-$_parseJSON = function ($str) {
-    return \json_decode($str);
-};
+namespace Simple\JSON;
 
-if (!isset($GLOBALS['__Purs_Undefined'])) {
-    $GLOBALS['__Purs_Undefined'] = new \stdClass();
+function undefinedSentinel(): \stdClass
+{
+    if (\function_exists('\\Foreign\\Ffi\\undefinedSentinel')) {
+        return \Foreign\Ffi\undefinedSentinel();
+    }
+    if (\function_exists('\\Foreign\\undefinedSentinel')) {
+        return \Foreign\undefinedSentinel();
+    }
+    static $fallback = null;
+    return $fallback ??= new \stdClass();
 }
-$_undefined = $GLOBALS['__Purs_Undefined'];
 
-$_stripUndefined = function ($val) use (&$_stripUndefined, $_undefined) {
-    if (is_array($val)) {
-        if (array_is_list($val)) {
+function _parseJSON(string $str): mixed
+{
+    return \json_decode($str, false, 512, \JSON_THROW_ON_ERROR);
+}
+
+function _undefined(): \stdClass
+{
+    return undefinedSentinel();
+}
+
+function stripUndefined(mixed $val, \stdClass $undef): mixed
+{
+    if (\is_array($val)) {
+        if (\array_is_list($val)) {
             $result = [];
             foreach ($val as $v) {
-                if ($v === $_undefined) {
-                    $result[] = null;
-                } else {
-                    $result[] = $_stripUndefined($v);
-                }
-            }
-            return $result;
-        } else {
-            $result = [];
-            $hasElements = false;
-            foreach ($val as $k => $v) {
-                if ($v !== $_undefined) {
-                    $result[$k] = $_stripUndefined($v);
-                    $hasElements = true;
-                }
-            }
-            if (!$hasElements) {
-                return new \stdClass();
+                $result[] = $v === $undef ? null : stripUndefined($v, $undef);
             }
             return $result;
         }
+        $result = [];
+        $hasElements = false;
+        foreach ($val as $k => $v) {
+            if ($v !== $undef) {
+                $result[$k] = stripUndefined($v, $undef);
+                $hasElements = true;
+            }
+        }
+        if (!$hasElements) {
+            return new \stdClass();
+        }
+        return $result;
     }
-    if (is_object($val) && !($val instanceof \Closure)) {
-        if ($val === $_undefined) {
+    if (\is_object($val) && !($val instanceof \Closure)) {
+        if ($val === $undef) {
             return $val;
         }
         $result = clone $val;
-        $hasElements = false;
         foreach ($val as $k => $v) {
-            if ($v === $_undefined) {
-                unset($result->$k);
+            $prop = (string) $k;
+            if ($v === $undef) {
+                unset($result->$prop);
             } else {
-                $result->$k = $_stripUndefined($v);
-                $hasElements = true;
+                $result->$prop = stripUndefined($v, $undef);
             }
         }
         return $result;
     }
     return $val;
-};
+}
 
-$_unsafeStringify = function ($val) use ($_stripUndefined) {
-    return \json_encode($_stripUndefined($val));
-};
-
-$exports['_parseJSON'] = $_parseJSON;
-$exports['_undefined'] = $_undefined;
-$exports['_unsafeStringify'] = $_unsafeStringify;
-
-return $exports;
+function _unsafeStringify(mixed $val): string
+{
+    $encoded = \json_encode(stripUndefined($val, undefinedSentinel()));
+    return $encoded === false ? 'null' : $encoded;
+}
